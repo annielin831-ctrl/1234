@@ -1,0 +1,27 @@
+const words=[
+ {meaning:'山',note:'高高个所在',han:'山',pin:'sanˊ',tailo:'suann',hanyu:'shān',zhuyin:'ㄕㄢ',group:'nature'},
+ {meaning:'風',note:'天時个風',han:'風',pin:'fungˊ',tailo:'hong',hanyu:'fēng',zhuyin:'ㄈㄥ',group:'nature'},
+ {meaning:'水',note:'河壩肚个水',han:'水',pin:'suiˋ',tailo:'tsuí',hanyu:'shuǐ',zhuyin:'ㄕㄨㄟˇ',group:'nature'},
+ {meaning:'月光',note:'暗晡頭个光',han:'月光',pin:'ngiedˋ gongˊ',tailo:'gue̍h-kng',hanyu:'yuè guāng',zhuyin:'ㄩㄝˋ ㄍㄨㄤ',group:'nature'},
+ {meaning:'花',note:'開在路脣',han:'花',pin:'faˊ',tailo:'hua',hanyu:'huā',zhuyin:'ㄏㄨㄚ',group:'nature'},
+ {meaning:'想',note:'心肚想著个事情',han:'想',pin:'xiongˋ',tailo:'siūnn',hanyu:'xiǎng',zhuyin:'ㄒㄧㄤˇ',group:'feeling'},
+ {meaning:'心',note:'心肝个心',han:'心',pin:'ximˊ',tailo:'sim',hanyu:'xīn',zhuyin:'ㄒㄧㄣ',group:'feeling'},
+ {meaning:'歡喜',note:'心肚當暢快',han:'歡喜',pin:'fonˊ hiˋ',tailo:'huann-hí',hanyu:'huān xǐ',zhuyin:'ㄏㄨㄢ ㄒㄧˇ',group:'feeling'},
+ {meaning:'𠊎',note:'自家、我',han:'𠊎',pin:'ngaiˇ',tailo:'guá',hanyu:'wǒ',zhuyin:'ㄨㄛˇ',group:'life'},
+ {meaning:'屋下',note:'屋肚个人',han:'屋下',pin:'vugˋ haˊ',tailo:'屋內',hanyu:'wū xià',zhuyin:'ㄨ ㄒㄧㄚˋ',group:'life'},
+ {meaning:'食飯',note:'𢯭手來食飯',han:'食飯',pin:'siidˋ ponˊ',tailo:'tsia̍h-pn̄g',hanyu:'chī fàn',zhuyin:'ㄔ ㄈㄢˋ',group:'life'},
+ {meaning:'山歌',note:'山肚唱个歌',han:'山歌',pin:'sanˊ goˊ',tailo:'山歌',hanyu:'shān gē',zhuyin:'ㄕㄢ ㄍㄜ',group:'life'}
+];
+const seeds=[
+ {title:'阿婆个灶下',desc:'灶頭火猶在烏烏个灰裡肚燒，阿婆个歌聲就摎細人仔時節攏兜轉來。',tags:['#屋下人','#童年記持','#灶下个香味'],style:'民謠 Folk・木吉他',mood:'溫暖・懷念',verse:'灶下火光　映著你个面\n細人仔个夢　睡在眠床脣\n窗外个月光　靜靜行過田\n𠊎喊一聲阿婆　山歌就又轉來',chorus:'𠊎兜个屋下　有一條山歌\n唱過幾多暗晡　還係恁溫暖\n你个手牽𠊎　𠊎个心就毋驚\n山風吹過來　阿婆个歌還在'},
+ {title:'山風吹過个路',desc:'放學轉屋下个路彎彎斡斡，山風吹過來，像有人細細聲喊你轉去。',tags:['#轉屋下','#放學路','#山風吹'],style:'獨立民謠・木吉他＋口簧琴',mood:'清新・有兜仔思念',verse:'書包背在肩頭　行過老樹下\n日頭落山背　天頂染紅霞\n風吹過田脣　吹來熟識个聲\n屋下燈火光　遠遠喊𠊎轉來',chorus:'山風吹啊吹　吹過一條路\n吹到𠊎个心　就尋著轉去个所在\n月光陪等𠊎　行過長長个暗晡\n有你个地方　就係𠊎个屋下'},
+ {title:'𠊎想寫一首歌',desc:'一張紙、一支筆，寫下日常裡个細細仔事情，等佢變做唱得出來个記持。',tags:['#寫予自家','#日常个詩','#新開始'],style:'輕快民謠・刷弦＋手鼓',mood:'有希望・自在',verse:'今晡日个風　吹入窗仔門\n桌頂一張紙　還有半截筆\n寫一句熟識个話　寫一段舊故事\n寫著寫著　就聽著自家个聲',chorus:'𠊎想寫一首歌　唱予山聽\n唱予河壩聽　唱予老樹聽\n毋使唱到多大聲　你聽著就好\n這係𠊎自家　最真个聲'},
+ {title:'田脣个月光',desc:'夏天暗晡行到田脣，月光落在水面上，蛙仔聲陪你記起一個人。',tags:['#夏日暗晡','#田脣仔','#想念个人'],style:'Dream folk・指彈吉他＋弦樂',mood:'靜靜仔・思念',verse:'月光落在水面　像你个目珠光\n田脣蛙仔唱等　𠊎無講个話\n彼擺你行遠遠　無講幾多久\n這條熟識个路　猶原記得你',chorus:'月光啊月光　你有看著佢無\n𠊎心肝肚个話　請你替𠊎送\n行過幾多山崠　行過幾條河壩\n抬頭看著月光　就像看著你'}
+];
+let currentSeed=0,currentFilter='all';
+const rows=document.getElementById('wordRows'), search=document.getElementById('searchInput');
+function renderWords(){const query=search.value.trim().toLowerCase();const filtered=words.filter(w=>(currentFilter==='all'||w.group===currentFilter)&&Object.values(w).join(' ').toLowerCase().includes(query));rows.innerHTML=filtered.map(w=>`<tr><td><span class="word-meaning">${w.meaning}</span><span class="word-note">${w.note}</span></td><td><span class="hakka">${w.han}</span></td><td><span class="roman">${w.pin}</span><button class="copy-word" data-copy="${w.pin}" aria-label="複製${w.meaning}拼音">▢</button></td><td><span class="roman">${w.tailo}</span></td><td><span class="roman">${w.hanyu}</span></td><td><span class="roman">${w.zhuyin}</span></td></tr>`).join('');document.getElementById('emptyState').hidden=filtered.length>0;document.getElementById('resultCount').textContent=`顯示 ${filtered.length} 筆詞語`;document.querySelectorAll('.copy-word').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,'拼音已複製')))}
+function setSeed(i){currentSeed=i;const s=seeds[i];document.getElementById('seedTitle').textContent=s.title;document.getElementById('seedDesc').textContent=s.desc;document.getElementById('seedTags').innerHTML=s.tags.map(t=>`<span>${t}</span>`).join('');document.getElementById('seedStyle').textContent=s.style;document.getElementById('seedMood').textContent=s.mood;document.getElementById('lyricVerse').textContent=s.verse;document.getElementById('lyricChorus').textContent=s.chorus;document.getElementById('musicPrompt').textContent=`創作一首以「${s.title}」為主題的客語歌曲。曲風：${s.style}。情緒：${s.mood}。使用臺灣四縣腔客語演唱，歌詞溫柔、自然、有畫面，以主歌敘事、副歌朗朗上口。編曲保留呼吸感，加入木吉他與淡淡的環境聲，呈現臺灣客庄的生活與記憶。`}
+async function copyText(text,message){try{await navigator.clipboard.writeText(text);toast(message)}catch{toast('複製功能請在安全連線下使用')}}
+let toastTimer;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1800)}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;document.querySelector('.pill.active').classList.remove('active');b.classList.add('active');currentFilter=b.dataset.filter;renderWords()});search.addEventListener('input',renderWords);document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';renderWords();search.focus()});document.getElementById('shuffleBtn').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*seeds.length)}while(i===currentSeed&&seeds.length>1);setSeed(i)});document.getElementById('copyLyrics').addEventListener('click',()=>{const s=seeds[currentSeed];copyText(`${s.verse}\n\n${s.chorus}`,'歌詞已複製')});document.getElementById('copyPrompt').addEventListener('click',()=>copyText(document.getElementById('musicPrompt').textContent,'音樂 Prompt 已複製'));document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}if(e.key==='Escape'&&document.activeElement===search){search.value='';renderWords();search.blur()}});renderWords();setSeed(0);

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="description" content="查客語拼音對照，收集靈感，寫一首屬於你的客語歌。">
+  <title>山个聲音 — 客語拼音與歌曲靈感</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="山个聲音首頁"><span class="brand-mark">山</span><span>山个聲音<small>聲音行過个所在</small></span></a>
+    <nav><a href="#dictionary">拼音對照</a><a href="#studio">創作靈感</a><a href="#about">關於這个計畫</a></nav>
+    <a class="nav-cta" href="#studio">開始寫歌 <span>↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> HAKKA SOUND NOTEBOOK&nbsp; / &nbsp;客語聲音筆記</p>
+        <h1>講出你个話，<br><em>唱出你个故事。</em></h1>
+        <p class="hero-intro">從一個字、一段記憶開始。查拼音、找靈感，寫一首有你个聲音个客語歌。</p>
+        <div class="hero-actions"><a class="button button-dark" href="#dictionary">查拼音 <span>↓</span></a><a class="text-link" href="#studio">我想寫一首歌 <span>↗</span></a></div>
+        <div class="hero-foot"><span>四縣腔為主・臺灣客語拼音方案</span><span class="mono">24° 48' N&nbsp; / &nbsp;120° 58' E</span></div>
+      </div>
+      <div class="hero-art" aria-label="山巒與月亮插畫"><div class="sun"></div><div class="art-label label-one">𠊎兜个山歌<br>OUR MOUNTAIN SONG</div><div class="hill hill-back"></div><div class="hill hill-mid"></div><div class="hill hill-front"></div><span class="bird">⌁</span><span class="art-note">山風吹來，<br>就有歌。</span><span class="art-index">FIG. 01 — HOME</span></div>
+    </section>
+
+    <section class="section dictionary" id="dictionary">
+      <div class="section-head"><div><p class="eyebrow">01 / SOUND MAP</p><h2>一個聲音，<br class="mobile-break">行過幾種文字。</h2></div><p class="section-note">用關鍵字查詢客語、臺羅、漢語拼音<br>和注音的對照，聽見文字之間个關係。</p></div>
+      <div class="searchbar"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="試試看：山、ngiˇ、山歌…" aria-label="搜尋拼音對照"><kbd>/</kbd><button id="clearSearch" aria-label="清除搜尋">×</button></div>
+      <div class="filter-row"><div class="pills" id="filters"><button class="pill active" data-filter="all">全部 <span>12</span></button><button class="pill" data-filter="nature">山个自然</button><button class="pill" data-filter="feeling">心情个話</button><button class="pill" data-filter="life">生活个聲</button></div><span class="result-count" id="resultCount">顯示 12 筆詞語</span></div>
+      <div class="table-wrap"><table><thead><tr><th>華語・詞意</th><th>客語漢字</th><th>客語拼音<span class="th-sub">四縣腔</span></th><th>臺羅<span class="th-sub">閩南語</span></th><th>漢語拼音</th><th>注音</th></tr></thead><tbody id="wordRows"></tbody></table><div class="empty-state" id="emptyState" hidden>無搵著這隻詞，試下其他關鍵字。</div></div>
+      <p class="source-note">* 客語拼音以教育部臺灣客語拼音方案、四縣腔為參考。臺羅欄僅供比較，非客語轉寫。各地腔調與用字可能有差異。</p>
+    </section>
+
+    <section class="section studio" id="studio"><div class="section-head"><div><p class="eyebrow">02 / SONG SEED STUDIO</p><h2>一個念頭，<br>變做一首歌个起點。</h2></div><p class="section-note">唔知從哪位開始？<br>讓靈感替你排好第一步。</p></div>
+      <div class="studio-grid"><div class="seed-card"><div class="card-top"><span class="card-tag">✳&nbsp; SONG SEED / 歌曲種子</span><button class="shuffle" id="shuffleBtn" aria-label="換一組靈感">⤨&nbsp; 換一組</button></div><div class="seed-content"><p class="seed-label">今日个主題</p><h3 id="seedTitle">阿婆个灶下</h3><p id="seedDesc">灶頭火猶在烏烏个灰裡肚燒，阿婆个歌聲就摎細人仔時節攏兜轉來。</p><div class="seed-tags" id="seedTags"><span>#屋下人</span><span>#童年記持</span><span>#灶下个香味</span></div></div><div class="seed-meta"><span>STYLE&nbsp; / &nbsp;<b id="seedStyle">民謠 Folk・木吉他</b></span><span>MOOD&nbsp; / &nbsp;<b id="seedMood">溫暖・懷念</b></span></div></div>
+        <div class="prompt-card"><div class="card-top"><span class="card-tag">✳&nbsp; LYRIC SKETCH / 歌詞草稿</span><span class="draft-mark">DRAFT 01</span></div><div class="lyrics"><p id="lyricVerse">灶下火光　映著你个面<br>細人仔个夢　睡在眠床脣<br>窗外个月光　靜靜行過田<br>𠊎喊一聲阿婆　山歌就又轉來</p><p class="lyric-chorus" id="lyricChorus">𠊎兜个屋下　有一條山歌<br>唱過幾多暗晡　還係恁溫暖<br>你个手牽𠊎　𠊎个心就毋驚<br>山風吹過來　阿婆个歌還在</p></div><div class="card-bottom"><span>主歌 VERSE&nbsp; / &nbsp;副歌 CHORUS</span><button class="copy-btn" id="copyLyrics">複製歌詞&nbsp; ↗</button></div></div></div>
+      <div class="prompt-output"><div><p class="eyebrow">03 / AI MUSIC PROMPT</p><h3>帶等靈感來生成</h3><p>複製這段描述，貼到你慣用个音樂生成工具。</p></div><div class="prompt-box"><p id="musicPrompt"></p><button id="copyPrompt" class="button button-light">複製 Prompt&nbsp; ↗</button></div></div>
+    </section>
+    <section class="quote-band" id="about"><div class="quote-mark">“</div><blockquote>每一種語言，都有佢自家个山、<br>自家个風，同自家个人。</blockquote><p>寫下來，唱出來，客家話就繼續行落去。</p><span>— 山个聲音・創作筆記</span></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">山</span><span>山个聲音<small>聲音行過个所在</small></span></a><span>一個為客語創作靈感做个小小所在。</span><span class="mono">MADE WITH ♥ IN TAIWAN</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body></html>
