@@ -1,18 +1,19 @@
 # 山个聲音 — 客語拼音與歌曲靈感
 
-純前端靜態網站，使用 HTML、CSS 與原生 JavaScript。提供四縣腔客語拼音查詢、關鍵字搜尋與分類，以及客語歌曲主題、歌詞草稿和 AI 音樂生成 Prompt 靈感。
+以 HTML、CSS、原生 JavaScript 製作的客語創作網站，使用 Nginx Docker image 提供頁面。提供四縣腔客語拼音查詢、關鍵字搜尋與分類，以及客語歌曲主題、歌詞草稿和 AI 音樂生成 Prompt 靈感。
 
 ## 本機預覽
 
-直接用瀏覽器開啟 `index.html` 即可。網站不需要建置或伺服器。
+本機預覽可以直接用瀏覽器開啟 `index.html`。
 
 ## Render 部署
 
-此專案附有 `render.yaml` Blueprint 設定。將 GitHub repository 連接至 Render，選擇 Blueprint 或 Static Site：
+此專案附有 `render.yaml` Blueprint 設定，部署為 Docker Web Service：
 
-- Runtime / Environment: Static
-- Build command: 留空
-- Publish directory: `.`
+- Runtime: Docker
+- Dockerfile path: `./Dockerfile`
+- Docker context: `.`
+- Nginx 會讀取 Render 提供的 `$PORT` 環境變數並監聽該連接埠。
 
 每次推送到 GitHub 預設分支後，Render 會自動部署。
 
